@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GeoBench ES · preguntas en español para agentes geoespaciales</title>
+<meta name="description" content="36 preguntas en español sobre un municipio sintético, con la cifra verdadera medida y las trampas que no lanzan error: áreas en grados, conteos de todo el municipio dados como los de un barrio, pisos vacíos contados como cero.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=EB+Garamond:ital@1&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://unpkg.com/maplibre-gl@5.6.0/dist/maplibre-gl.css">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<header class="cab">
+  <div class="cab-texto">
+    <p class="kicker">v0.1 · 36 tareas · 7 categorías · Apache-2.0</p>
+    <h1>GeoBench ES</h1>
+    <p class="lede">Preguntas en español para medir agentes de IA que trabajan con datos geográficos. Cada una trae su cifra verdadera, medida en la base, y las respuestas equivocadas que se ven en la práctica: un área calculada en grados, los lotes de todo el municipio dados como los de un barrio, los pisos vacíos contados como cero. Ninguna de esas lanza un error. Por eso hay que medirlas.</p>
+    <p class="acciones"><a class="boton" href="https://github.com/geoai-latam/geobench-es">Correrlo con tu agente</a> <a href="#resultados">Ver resultados</a></p>
+  </div>
+  <figure class="mapa-caja">
+    <div id="mapa" role="img" aria-label="Mapa del municipio sintético de San Isidro del Valle: cuatro barrios, sus manzanas, construcciones por número de pisos, equipamientos y el Río Claro"></div>
+    <figcaption><span class="geo">San Isidro del Valle</span>, el municipio sintético: 120 manzanas, <span id="n-con">2.143</span> construcciones (más oscuras, más pisos), 20 equipamientos y el <span class="geo">Río Claro</span>. Inventado de punta a punta a partir de una semilla, en EPSG:9377.</figcaption>
+  </figure>
+</header>
+
+<main>
+  <section id="resultados" class="bloque">
+    <h2>Resultados</h2>
+    <p class="apoyo">El oráculo corre la medida y contesta bien: prueba que el banco puntúa 100 % lo correcto. El control ingenuo pisa la primera trampa de cada tarea: muestra cómo se ve un fallo. Los agentes de verdad entran aquí cuando alguien los corre y comparte su informe.</p>
+    <div id="tabla"></div>
+  </section>
+
+  <section class="bloque">
+    <h2>Las preguntas</h2>
+    <div class="filtros" role="group" aria-label="Filtrar por categoría" id="filtros"></div>
+    <div id="lista" class="lista"></div>
+  </section>
+
+  <section class="bloque como">
+    <h2>Mide tu agente</h2>
+    <pre><code>pip install git+https://github.com/geoai-latam/geobench-es
+geobench-es datos                                   # el municipio, en build/municipio.duckdb
+geobench-es correr --agente "cmd:python mi_agente.py"   # tu programa: pregunta por stdin, respuesta por stdout
+geobench-es correr --agente http://localhost:8000/preguntar
+GEOBENCH_LLM_URL=http://localhost:11434/v1 GEOBENCH_LLM_MODELO=qwen2.5 geobench-es correr --agente llm</code></pre>
+  </section>
+</main>
+<footer class="pie">Un proyecto de <a href="https://geoailatam.terrnova.com">GeoAI LATAM</a> · código Apache-2.0 · tareas y datos CC BY 4.0 · <a href="https://github.com/geoai-latam/geobench-es">el repositorio</a></footer>
+<script src="https://unpkg.com/maplibre-gl@5.6.0/dist/maplibre-gl.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
