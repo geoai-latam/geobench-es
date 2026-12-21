@@ -53,10 +53,26 @@ geobench-es correr --agente http://localhost:8000/preguntar
 GEOBENCH_LLM_URL=http://localhost:11434/v1 GEOBENCH_LLM_MODELO=qwen2.5:14b geobench-es correr --agente llm
 ```
 
+Sin llave de API, con la cuenta de Claude Code de quien lo corre:
+
+```bash
+geobench-es correr --agente claude          # Claude Haiku por defecto; GEOBENCH_CLAUDE_MODELO=sonnet para otro
+```
+
 La línea base `llm` le da al modelo el esquema, le deja correr hasta seis consultas de solo lectura y
 toma su respuesta final. Sirve con Ollama, LM Studio, OpenAI, OpenRouter o Groq (la llave va en
 `GEOBENCH_LLM_LLAVE`). Con `--categoria crs,honestidad` o `--solo id1,id2` se corre una parte, y
 `--repeticiones 3` mide si el agente contesta lo mismo cada vez.
+
+## Resultados
+
+| Agente | Aciertos | Dónde falló |
+|---|---:|---|
+| Oráculo (corre la medida) | 36 / 36 | — |
+| **Claude Haiku** (texto a SQL, `--agente claude`, 21-dic-2026) | **30 / 36** | ambigüedad (2), «no hay datos» (2), contó los colegios de todo el municipio, una distancia |
+| Control ingenuo (pisa cada trampa a propósito) | 14 / 36 | todas las trampas |
+
+Una sola corrida, sin repeticiones. Comparado con los otros bancos espaciales en [docs/comparacion.md](docs/comparacion.md).
 
 ## Cómo se califica
 

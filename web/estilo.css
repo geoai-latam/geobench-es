@@ -47,3 +47,8 @@ pre{background:var(--forest-deep);color:var(--paper-pale);padding:16px;border-ra
 details pre{padding:10px;font-size:12px;white-space:pre-wrap}
 .pie{max-width:1240px;margin:0 auto;padding:20px 28px 40px;font-size:13px;color:var(--ink70);border-top:1px solid var(--filete)}
 @media (max-width:900px){.cab{grid-template-columns:1fr;padding-top:32px}#mapa{height:320px}.mapa-caja::after{top:307px}.lista{grid-template-columns:1fr}table{font-size:13px}.ocultable{display:none}}
+
+.comparar{width:100%;border-collapse:collapse;font-size:14px;margin:10px 0}
+.comparar th,.comparar td{border-bottom:1px solid rgba(28,51,40,.18);padding:6px 6px;text-align:left;vertical-align:top}
+.comparar thead th{font-weight:500;color:rgba(28,51,40,.72)}
+.comparar tr.este{background:#eeebdf}
