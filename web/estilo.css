@@ -52,3 +52,5 @@ details pre{padding:10px;font-size:12px;white-space:pre-wrap}
 .comparar th,.comparar td{border-bottom:1px solid rgba(28,51,40,.18);padding:6px 6px;text-align:left;vertical-align:top}
 .comparar thead th{font-weight:500;color:rgba(28,51,40,.72)}
 .comparar tr.este{background:#eeebdf}
+.tabla-scroll{overflow-x:auto}
+.comparar{min-width:560px}
