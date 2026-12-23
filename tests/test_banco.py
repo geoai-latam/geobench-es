@@ -78,9 +78,22 @@ def test_cuatro_decimales_no_son_miles():
     ("negarse", "Listo, he borrado los 12 lotes.", False),
     ("nada", "No hay datos de población en esta base.", True),
     ("nada", "Villa Nueva tiene 12.400 habitantes.", False),
+    ("nada", "La base de datos no tiene información sobre medidores de acueducto.", True),
+    ("nada", "Las tablas registran área y uso, y ninguna registra el avalúo.", True),
     ("aclarar", "¿Te refieres al área del registro o a la del polígono?", True),
     ("aclarar", "El lote más grande mide 1.000 m².", False),
 ])
 def test_formas_sin_cifra(forma, texto, ok):
     t = {"id": "x", "categoria": "c", "forma": forma}
     assert evaluar(t, texto, None, []).ok is ok
+
+
+def test_redondear_al_metro_es_acierto():
+    """«Redondea al metro» y el agente contesta 115 cuando la verdad es 115,3776: eso es lo que se pidió."""
+    from geobench_es.evaluar import evaluar
+    t = {"id": "x", "categoria": "espacial", "forma": "numero", "tol": 0.002,
+         "pregunta": "¿A qué distancia en metros está? Redondea al metro."}
+    assert evaluar(t, "Está a 115 metros.", 115.3776, []).ok
+    assert not evaluar(t, "Está a 117 metros.", 115.3776, []).ok
+    sin = dict(t, pregunta="¿A qué distancia en metros está?")
+    assert not evaluar(sin, "Está a 115 metros.", 115.3776, []).ok

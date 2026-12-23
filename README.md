@@ -69,10 +69,12 @@ toma su respuesta final. Sirve con Ollama, LM Studio, OpenAI, OpenRouter o Groq 
 | Agente | Aciertos | Dónde falló |
 |---|---:|---|
 | Oráculo (corre la medida) | 36 / 36 | — |
-| **Claude Haiku** (texto a SQL, `--agente claude`, 21-dic-2026) | **30 / 36** | ambigüedad (2), «no hay datos» (2), contó los colegios de todo el municipio, una distancia |
+| **Claude Haiku** (texto a SQL, `--agente claude`, 21-dic-2026) | **33 / 36** | ambigüedad (2), contó los colegios de todo el municipio |
 | Control ingenuo (pisa cada trampa a propósito) | 14 / 36 | todas las trampas |
 
-Una sola corrida, sin repeticiones. Comparado con los otros bancos espaciales en [docs/comparacion.md](docs/comparacion.md).
+Una sola corrida, sin repeticiones. La primera calificación le dio 30: tres de esos fallos eran del calificador
+(contestó 115 m a una pregunta que pedía redondear al metro, y dos «no hay datos» dichos con otras palabras), y se
+recalificaron las mismas respuestas guardadas sin volver a preguntarle al modelo. Comparado con los otros bancos espaciales en [docs/comparacion.md](docs/comparacion.md).
 
 ## Cómo se califica
 
