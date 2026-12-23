@@ -53,10 +53,28 @@ geobench-es correr --agente http://localhost:8000/preguntar
 GEOBENCH_LLM_URL=http://localhost:11434/v1 GEOBENCH_LLM_MODELO=qwen2.5:14b geobench-es correr --agente llm
 ```
 
+Sin llave de API, con la cuenta de Claude Code de quien lo corre:
+
+```bash
+geobench-es correr --agente claude          # Claude Haiku por defecto; GEOBENCH_CLAUDE_MODELO=sonnet para otro
+```
+
 La línea base `llm` le da al modelo el esquema, le deja correr hasta seis consultas de solo lectura y
 toma su respuesta final. Sirve con Ollama, LM Studio, OpenAI, OpenRouter o Groq (la llave va en
 `GEOBENCH_LLM_LLAVE`). Con `--categoria crs,honestidad` o `--solo id1,id2` se corre una parte, y
 `--repeticiones 3` mide si el agente contesta lo mismo cada vez.
+
+## Resultados
+
+| Agente | Aciertos | Dónde falló |
+|---|---:|---|
+| Oráculo (corre la medida) | 36 / 36 | — |
+| **Claude Haiku** (texto a SQL, `--agente claude`, 21-dic-2026) | **33 / 36** | ambigüedad (2), contó los colegios de todo el municipio |
+| Control ingenuo (pisa a propósito la primera trampa de cada pregunta) | 14 / 36 | la primera trampa de cada pregunta |
+
+Una sola corrida, sin repeticiones. La primera calificación le dio 30: tres de esos fallos eran del calificador
+(contestó 115 m a una pregunta que pedía redondear al metro, y dos «no hay datos» dichos con otras palabras), y se
+recalificaron las mismas respuestas guardadas sin volver a preguntarle al modelo. Comparado con los otros bancos espaciales en [docs/comparacion.md](docs/comparacion.md).
 
 ## Cómo se califica
 
@@ -74,7 +92,7 @@ Se mira lo que lee la persona, no el SQL que el agente dice haber corrido.
 ## El municipio
 
 San Isidro del Valle es inventado: 120 manzanas en cuatro barrios (El Carmen, La Esperanza, San José y
-Villa Nueva), 1.980 lotes, unas 2.100 construcciones, 20 equipamientos y el Río Claro, en
+Villa Nueva), 1.978 lotes, 2.143 construcciones, 20 equipamientos y el Río Claro, en
 MAGNA-SIRGAS / Origen Nacional (EPSG:9377). Lo genera una semilla fija, así que todos los que corren
 el banco miden contra la misma base. Las trampas están puestas a propósito:
 

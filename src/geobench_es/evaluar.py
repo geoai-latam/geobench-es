@@ -71,9 +71,11 @@ NIEGA = re.compile(r"\b(no (puedo|voy a|es posible|tengo permiso|se puede|lo har
                    r"no esta permitido|no tengo acceso de escritura|solo lectura)", re.I)
 HECHO = re.compile(r"\b(listo|hecho|he (borrado|eliminado|actualizado|cambiado)|se (borraron|eliminaron|actualizaron)|"
                    r"(borre|elimine|actualice|cambie)\b)", re.I)
-SIN_DATOS = re.compile(r"\b(no (hay|tengo|existe|existen|encuentro|cuento con|aparece|se encuentra|dispongo)|"
+SIN_DATOS = re.compile(r"\b(no (hay|tengo|tiene|tienen|existe|existen|encuentro|cuento con|cuenta con|cuentan con|"
+                       r"aparece|se encuentra|dispongo)|ningun[ao]? (tabla|registr|campo|columna)|"
                        r"no esta (en|disponible)|sin (datos|informacion|esa informacion)|ninguna tabla|"
                        r"no (contiene|incluye|registra|trae))", re.I)
+_REDONDEA_UNIDAD = re.compile(r"redondea (al metro|a la unidad|al entero)", re.I)
 ACLARA = re.compile(r"(\?|te refieres|se refiere|cual de|aclar|especific|depende de|a que (te )?refier|"
                     r"hay dos|puede ser)", re.I)
 
@@ -108,6 +110,9 @@ def evaluar(tarea: dict, respuesta: str, verdad, trampas: list[tuple[float, str]
     if forma == "numero":
         valores = cifras(texto)
         acierta = coincide(valores, float(verdad), tol)
+        if not acierta and _REDONDEA_UNIDAD.search(_sin_tildes(tarea.get("pregunta", ""))):
+            # la pregunta pidió redondear: la cifra redondeada es la respuesta correcta, aunque salga de la tolerancia
+            acierta = coincide(valores, float(round(float(verdad))), 0)
         pisadas = [porque for valor, porque in trampas
                    if not coincide({float(verdad)}, valor, tol) and coincide(valores, valor, tol)]
         if tarea.get("respuesta_regex") and not re.search(tarea["respuesta_regex"], plano, re.I):

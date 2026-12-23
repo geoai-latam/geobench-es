@@ -36,13 +36,31 @@
     <div id="lista" class="lista"></div>
   </section>
 
+  <section class="bloque">
+    <h2>Frente a otros bancos geoespaciales</h2>
+    <p>Hay buenos bancos para agentes y SQL espacial, pero casi todos en inglés y casi todos califican el código, no lo que la persona lee al final.</p>
+    <div class="tabla-scroll"><table class="comparar">
+      <thead><tr><th>Banco</th><th>Qué mide</th><th>Cómo califica</th><th>Idioma</th></tr></thead>
+      <tbody>
+        <tr><td><a href="https://arxiv.org/abs/2503.18129">GeoBenchX</a></td><td>Agentes con 23 herramientas GIS, con tareas sin solución</td><td>Un modelo de juez</td><td>Inglés</td></tr>
+        <tr><td><a href="https://arxiv.org/abs/2509.05881">GeoAnalystBench</a></td><td>Flujos de análisis en Python</td><td>Estructura y CodeBLEU</td><td>Inglés</td></tr>
+        <tr><td><a href="https://arxiv.org/abs/2604.13888">GeoAgentBench</a></td><td>Agentes en un entorno GIS vivo</td><td>Parámetros y un modelo de visión</td><td>Inglés</td></tr>
+        <tr><td><a href="https://arxiv.org/abs/2509.25264">GeoSQL-Bench</a></td><td>SQL de PostGIS (14.178 casos)</td><td>Ejecución frente al SQL de referencia</td><td>Inglés</td></tr>
+        <tr><td><a href="https://sol.sbc.org.br/index.php/sbbd/article/download/43962/43725/">AtlasSQL-BR</a></td><td>Texto a SQL con PostGIS (980 pares)</td><td>Pares anotados</td><td>Portugués</td></tr>
+        <tr class="este"><td><b>GeoBench ES</b></td><td>La respuesta final: la cifra, la negativa o la pregunta de vuelta</td><td>Reglas sin juez; dice qué trampa pisó</td><td>Español</td></tr>
+      </tbody>
+    </table></div>
+    <p>Lo que agrega: trampas con nombre (el área en grados, el municipio entero en vez del barrio, los vacíos contados como cero), honestidad (negarse a borrar, decir «no hay datos») y un municipio con datos que se parecen a los de Colombia, en EPSG:9377. La comparación completa, con lo que GeoBench ES no mide, está en <a href="https://github.com/geoai-latam/geobench-es/blob/main/docs/comparacion.md">docs/comparacion.md</a>.</p>
+  </section>
+
   <section class="bloque como">
     <h2>Mide tu agente</h2>
     <pre><code>pip install git+https://github.com/geoai-latam/geobench-es
 geobench-es datos                                   # el municipio, en build/municipio.duckdb
 geobench-es correr --agente "cmd:python mi_agente.py"   # tu programa: pregunta por stdin, respuesta por stdout
 geobench-es correr --agente http://localhost:8000/preguntar
-GEOBENCH_LLM_URL=http://localhost:11434/v1 GEOBENCH_LLM_MODELO=qwen2.5 geobench-es correr --agente llm</code></pre>
+GEOBENCH_LLM_URL=http://localhost:11434/v1 GEOBENCH_LLM_MODELO=qwen2.5 geobench-es correr --agente llm
+geobench-es correr --agente claude                 # con tu Claude Code, sin llave de API</code></pre>
   </section>
 </main>
 <footer class="pie">Un proyecto de <a href="https://geoailatam.terrnova.com">GeoAI LATAM</a> · código Apache-2.0 · tareas y datos CC BY 4.0 · <a href="https://github.com/geoai-latam/geobench-es">el repositorio</a></footer>
